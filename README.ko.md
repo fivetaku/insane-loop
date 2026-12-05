@@ -75,7 +75,6 @@ insane-loop는 gptaku 파이프라인 — 인터뷰→PRD(`/show-me-the-prd`), �
 | 셀프리뷰 (기본) | 매 회차 | 비용 제로 — 미세 루프는 싸야 자주 돈다 |
 | insane-review | 사다리 2단 / 마일스톤 | ChatGPT Pro 최신 모델 교차진단 (ChatGPT Pro 구독, 추론 강도 기본 Pro) |
 | codex | 사다리 2단 / 마일스톤 | Codex CLI 교차검토 |
-| gjc | 사다리 2단 / 마일스톤 | gajae-code 멀티모델 교차검토 |
 | pumasi 후보 경쟁 | 사다리 2단 | 설계 방향이 갈릴 때 외부 워커 2개가 다른 접근안을 쓰고 하나를 고른다 |
 
 ## 보드 — playmaker
@@ -99,7 +98,7 @@ insane-loop는 gptaku 파이프라인 — 인터뷰→PRD(`/show-me-the-prd`), �
 
 - `/goal`을 지원하는 Claude Code
 - 소프트 의존 (없으면 해당 스테이지만 폴백): [show-me-the-prd](https://github.com/fivetaku/show-me-the-prd), [goaljaby](https://github.com/fivetaku/goaljaby), [playmaker](https://github.com/fivetaku/playmaker)
-- 선택 리뷰어: insane-review(ChatGPT Pro), pumasi(후보 경쟁), Codex CLI, gajae-code CLI
+- 선택 리뷰어: insane-review(ChatGPT Pro), pumasi(후보 경쟁), Codex CLI
 
 ## 라이선스
 

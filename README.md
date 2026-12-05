@@ -77,7 +77,6 @@ Chosen once at loop setup (only detected ones are offered), recorded in `LOOP.md
 | Self-review (default) | every cycle | zero cost — micro-loops must be cheap to run often |
 | insane-review | ladder step 2 / milestones | cross-model diagnosis with the latest ChatGPT Pro model (ChatGPT Pro subscription, effort defaults to Pro) |
 | codex | ladder step 2 / milestones | Codex CLI cross-check |
-| gjc | ladder step 2 / milestones | gajae-code multi-model cross-check |
 | pumasi candidates | ladder step 2 | when the design direction is split, two outside workers write different approaches and one is picked |
 
 ## Board — playmaker
@@ -101,7 +100,7 @@ An MES-style live board that watches the files the loop leaves behind (LOOP.md, 
 
 - Claude Code with `/goal` support
 - Soft dependencies (each stage falls back gracefully if missing): [show-me-the-prd](https://github.com/fivetaku/show-me-the-prd), [goaljaby](https://github.com/fivetaku/goaljaby), [playmaker](https://github.com/fivetaku/playmaker)
-- Optional reviewers: insane-review (ChatGPT Pro), pumasi (candidates), Codex CLI, gajae-code CLI
+- Optional reviewers: insane-review (ChatGPT Pro), pumasi (candidates), Codex CLI
 
 ## License
 

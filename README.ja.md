@@ -75,7 +75,6 @@ idea ──▶ /show-me-the-prd ──▶ /goaljaby (+ loop-aware RECOVERY) ─�
 | セルフレビュー（デフォルト） | 毎サイクル | コストゼロ — マイクロループは安くなければ頻繁に回せない |
 | insane-review | ラダーのステップ 2 / マイルストーン | ChatGPT Pro の最新モデルでクロスモデル診断（ChatGPT Pro サブスクリプション、推論強度の既定は Pro） |
 | codex | ラダーのステップ 2 / マイルストーン | Codex CLI クロスチェック |
-| gjc | ラダーのステップ 2 / マイルストーン | gajae-code マルチモデルクロスチェック |
 | pumasi 候補競争 | ラダーのステップ 2 | 設計の方向が割れたとき、外部ワーカー 2 つが別々の案を書き、1 つを選ぶ |
 
 ## ボード — playmaker
@@ -99,7 +98,7 @@ idea ──▶ /show-me-the-prd ──▶ /goaljaby (+ loop-aware RECOVERY) ─�
 
 - `/goal` をサポートする Claude Code
 - ソフト依存（欠けていても各ステージは適切にフォールバック）：[show-me-the-prd](https://github.com/fivetaku/show-me-the-prd)、[goaljaby](https://github.com/fivetaku/goaljaby)、[playmaker](https://github.com/fivetaku/playmaker)
-- オプションのレビュアー：insane-review（ChatGPT Pro）、pumasi（候補競争）、Codex CLI、gajae-code CLI
+- オプションのレビュアー：insane-review（ChatGPT Pro）、pumasi（候補競争）、Codex CLI
 
 ## ライセンス
 

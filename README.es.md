@@ -75,7 +75,6 @@ Se eligen una vez al preparar el bucle (solo se ofrecen los detectados) y quedan
 | Autorrevisión (por defecto) | cada ciclo | coste cero — los microbucles tienen que ser baratos para correr a menudo |
 | insane-review | paso 2 de la escalera / hitos | diagnóstico cruzado con el modelo más reciente de ChatGPT Pro (suscripción ChatGPT Pro, esfuerzo Pro por defecto) |
 | codex | paso 2 de la escalera / hitos | contraste cruzado con Codex CLI |
-| gjc | paso 2 de la escalera / hitos | contraste multimodelo con gajae-code |
 | candidatos de pumasi | paso 2 de la escalera | si la dirección de diseño está dividida, dos trabajadores externos escriben enfoques distintos y se elige uno |
 
 ## Tablero — playmaker
@@ -99,7 +98,7 @@ Un panel en vivo estilo MES que vigila los archivos que deja el loop (LOOP.md, P
 
 - Claude Code con soporte de `/goal`
 - Dependencias blandas (cada etapa degrada con elegancia si falta): [show-me-the-prd](https://github.com/fivetaku/show-me-the-prd), [goaljaby](https://github.com/fivetaku/goaljaby), [playmaker](https://github.com/fivetaku/playmaker)
-- Revisores opcionales: insane-review (ChatGPT Pro), pumasi (candidatos), Codex CLI, gajae-code CLI
+- Revisores opcionales: insane-review (ChatGPT Pro), pumasi (candidatos), Codex CLI
 
 ## Licencia
 

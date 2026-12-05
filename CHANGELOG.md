@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.2] - 2026-12-05
+
+### Removed — gjc 리뷰어
+
+- 리뷰어 선택지에서 gajae-code(`gjc`)를 뺐다. 감지 명령·선택지 표·호출 방법·README 5개 언어에서 모두 지웠다. 리뷰어는 셀프리뷰·insane-review·codex·pumasi 후보 경쟁이다.
+
 ## [0.5.1] - 2026-11-23
 
 ### Fixed — show-me-the-prd 없이 시작할 때 방향 질문을 건너뛰던 문제

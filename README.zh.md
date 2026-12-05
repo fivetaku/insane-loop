@@ -75,7 +75,6 @@ idea ──▶ /show-me-the-prd ──▶ /goaljaby (+ loop-aware RECOVERY) ─�
 | 自评（默认） | 每轮循环 | 零成本 — 微循环必须足够便宜才能高频运转 |
 | insane-review | 阶梯第 2 步 / 里程碑 | 用 ChatGPT Pro 最新模型做跨模型诊断（需 ChatGPT Pro 订阅，推理强度默认 Pro） |
 | codex | 阶梯第 2 步 / 里程碑 | Codex CLI 交叉核查 |
-| gjc | 阶梯第 2 步 / 里程碑 | gajae-code 多模型交叉核查 |
 | pumasi 候选竞争 | 阶梯第 2 步 | 设计方向有分歧时，两个外部工作者各写一个方案，再选出一个 |
 
 ## 看板 — playmaker
@@ -99,7 +98,7 @@ idea ──▶ /show-me-the-prd ──▶ /goaljaby (+ loop-aware RECOVERY) ─�
 
 - 支持 `/goal` 的 Claude Code
 - 软依赖（缺失时对应阶段会优雅回退）：[show-me-the-prd](https://github.com/fivetaku/show-me-the-prd)、[goaljaby](https://github.com/fivetaku/goaljaby)、[playmaker](https://github.com/fivetaku/playmaker)
-- 可选评审者：insane-review（ChatGPT Pro）、pumasi（候选竞争）、Codex CLI、gajae-code CLI
+- 可选评审者：insane-review（ChatGPT Pro）、pumasi（候选竞争）、Codex CLI
 
 ## 许可证
 

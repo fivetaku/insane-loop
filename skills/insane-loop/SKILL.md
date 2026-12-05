@@ -6,7 +6,7 @@ description: >
   Definition of Done (all VALIDATION items pass AND zero blocking assumptions) is met. Never stops early:
   recovery ladder (retry→change approach with deep reviewer→re-plan gate) plus driven guard re-enter the
   loop whenever it stalls. Reviewers are selectable and invoked as-is: self-review (default) /
-  insane-review / codex / gjc / pumasi (candidate competition). Uses playmaker as the live goal board when installed. Korean triggers: "인세인 루프", "루프 돌려줘", "완성될 때까지 돌려",
+  insane-review / codex / pumasi (candidate competition). Uses playmaker as the live goal board when installed. Korean triggers: "인세인 루프", "루프 돌려줘", "완성될 때까지 돌려",
   "아이디어부터 완성까지", "파이프라인 돌려줘", "PRD부터 골까지". English triggers: "insane loop",
   "run the loop", "loop until done", "idea to done pipeline".
 ---
@@ -20,7 +20,7 @@ description: >
   멈추면 다시 걸고(드리븐), 회차를 기록한다(LOOP.md).
 - **오케스트레이션만.** 하위 플러그인·리뷰어를 있는 그대로 호출한다. 전달은 경로+프롬프트 컨텍스트.
 - **한방 완성이 아니라 미세 루프 반복 고도화.** 각 단계는 "시작하기에 충분한" 수준으로 빠르게
-  통과시키고, 루프가 품질을 조인다. (근거: gjc deep-interview 분석 + Draft-First A/B 검증)
+  통과시키고, 루프가 품질을 조인다. (근거: deep-interview 분석 + Draft-First A/B 검증)
 
 ## 실행 환경 (Claude Code / Codex)
 
@@ -68,7 +68,7 @@ Read `references/recovery-ladder.md` — goaljaby에 전달해 RECOVERY.md에 �
 - status: active | gate_pending | done | stopped
 - dod: VALIDATION 전체 통과 + blocking 가정 0
 - prd: {PRD 경로} / validation: {VALIDATION.md 경로}
-- reviewer: self | insane-review | codex | gjc | pumasi ({투입 시점: 사다리2단 | 마일스톤}; insane-review는 사용자가 정한 추론 강도가 있으면 `effort=` 덧붙임)
+- reviewer: self | insane-review | codex | pumasi ({투입 시점: 사다리2단 | 마일스톤}; insane-review는 사용자가 정한 추론 강도가 있으면 `effort=` 덧붙임)
 - redrive: none | loop
 - blocking_assumptions_remaining: [번호 목록 — PRD 가정 원장 참조]
 
@@ -79,7 +79,7 @@ Read `references/recovery-ladder.md` — goaljaby에 전달해 RECOVERY.md에 �
 - 판정: {계속 | gate_pending: 질문 | done}
 ```
 
-규칙: 회차마다 블록 1개 append. `.gjc`식 상태 디렉토리·상태 머신 금지 — 이 파일 하나가 resume 지점이다.
+규칙: 회차마다 블록 1개 append. 별도 상태 디렉토리·상태 머신 금지 — 이 파일 하나가 resume 지점이다.
 `gate_pending`일 때는 질문 내용을 판정 줄에 남겨 재개 시 그 질문부터 시작한다.
 
 ## 질문 경계 = 골 시작 (questioning-policy §1·§2·§6 상속)
@@ -109,7 +109,7 @@ DoD = VALIDATION 전체 통과 **AND** blocking 가정 0. 이 조건을 충족�
 ## 4대 원칙
 
 1. **루프의 엔진은 /goal, 문서가 DoD다.** 개선 회차(검증→리뷰→개선→재검증)는 골 내부의 반복 단계다. 골 밖 수동 턴제 루프가 아니다.
-2. **오케스트레이션만, 재구현 금지.** 하위 플러그인(show-me-the-prd, goaljaby, playmaker)과 리뷰어(셀프리뷰/insane-review/codex/gjc/pumasi)는 **있는 그대로 호출**한다. 어댑터·출력 계약 강제 없음. 전달은 파일 경로 + 프롬프트 컨텍스트뿐.
+2. **오케스트레이션만, 재구현 금지.** 하위 플러그인(show-me-the-prd, goaljaby, playmaker)과 리뷰어(셀프리뷰/insane-review/codex/pumasi)는 **있는 그대로 호출**한다. 어댑터·출력 계약 강제 없음. 전달은 파일 경로 + 프롬프트 컨텍스트뿐.
 3. **승인 게이트 존중.** goaljaby Step 9(사람 검토) 등 하위 게이트를 절대 우회하지 않는다. 개선 적용도 요약을 보이고 진행한다.
 4. **질문 경계 = 골 시작 (shared/questioning-policy.md §1·§2·§6):** **골 시작 전에는 물어볼 결정이 남아 있으면 모두 묻는다** — 카드는 콜당 ≤4문항으로 배치하되 콜 수 제한 없음. blocking 가정·방향 결정이 미해소인 채로 골을 발사하지 않는다(사실은 §6b대로 조사, 결정만 질문). **골 시작 후에는 질문 0** — 기본값+가정 원장 기록 후 계속하고, 사다리 3단은 질문을 띄우는 게 아니라 골을 멈추고 `gate_pending`으로 파킹한다(질문은 사용자가 돌아와 재진입할 때 제시).
 
@@ -124,7 +124,7 @@ DoD = VALIDATION 전체 통과 **AND** blocking 가정 0. 이 조건을 충족�
 
 의존 감지 (Glob/Bash, 유저에게 묻지 않음):
 - `$HOME/.claude/plugins/cache/*/show-me-the-prd` / `*/goaljaby` / `*/insane-review` / `*/pumasi` / `*/playmaker`
-- `command -v codex`, `command -v gjc`
+- `command -v codex`
 - goaljaby 버전: 위 캐시 경로의 버전 디렉토리 이름 — 0.8.0 이상이면 승인 뒤 `/goal` 자동 시작(B-4)
 감지 결과는 스테이지 라우팅, 리뷰어 선택지 구성, 보드 선택(B-4)에만 쓴다. 상세: Read `references/reviewer-menu.md`
 
@@ -139,7 +139,7 @@ DoD = VALIDATION 전체 통과 **AND** blocking 가정 0. 이 조건을 충족�
 ## 스테이지 B: PRD → 루프형 골 세팅
 
 1. **루프 설정 질문 (골 전 — 물어볼 건 여기서 전부):** 이 카드는 **반드시 AskUserQuestion으로 실제로 띄운다.** "비대화형 세션 같다"는 추측으로 건너뛰고 기본값을 쓰지 않는다(Paseo·SDK 세션도 질문이 정상 전달된다). 호출이 실제로 실패했을 때만 기본값(셀프리뷰·재드라이브 없음)을 쓰고 LOOP.md 회차 0에 실패 사실을 적는다. show-me-the-prd·goaljaby의 확인 카드도 같은 원칙이다.
-   - 리뷰어: 감지된 것만 노출 — 셀프리뷰 (추천, 매 회차·비용 제로) / insane-review (깊은 회차, ChatGPT Pro 구독 필요, 추론 강도 기본 Pro) / codex / gjc / pumasi 후보 경쟁 (사다리 2단 전용 — 막힌 원인이 설계 방향일 때 접근안 2개 비교). 딥 리뷰어 선택 시 투입 시점(마일스톤 or 사다리 2단)도 옵션에 포함. 사용자가 insane-review 추론 강도를 따로 말했으면 LOOP.md `reviewer:` 줄에 같이 적는다.
+   - 리뷰어: 감지된 것만 노출 — 셀프리뷰 (추천, 매 회차·비용 제로) / insane-review (깊은 회차, ChatGPT Pro 구독 필요, 추론 강도 기본 Pro) / codex / pumasi 후보 경쟁 (사다리 2단 전용 — 막힌 원인이 설계 방향일 때 접근안 2개 비교). 딥 리뷰어 선택 시 투입 시점(마일스톤 or 사다리 2단)도 옵션에 포함. 사용자가 insane-review 추론 강도를 따로 말했으면 LOOP.md `reviewer:` 줄에 같이 적는다.
    - 주기 재드라이브 옵트인: 없음 (추천) / 세션 내 /loop
    - **PRD의 blocking 가정 전부** + 골 도중 결정이 필요해질 게 뻔한 항목 — 콜당 ≤4문항으로 배치해 **해소될 때까지** 묻는다. 골 시작 후에는 물을 수 없으므로 여기가 마지막 질문 기회다.
 2. **`LOOP.md` 생성** — 포맷: 이 문서 §LOOP.md. 골 정의·DoD·리뷰어 설정·회차 0 기록.
