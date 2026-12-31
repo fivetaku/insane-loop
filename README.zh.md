@@ -79,7 +79,7 @@ idea ──▶ /show-me-the-prd ──▶ /goaljaby (+ loop-aware RECOVERY) ─�
 
 ## 看板 — playmaker
 
-如果安装了 [playmaker](https://github.com/fivetaku/playmaker)，`/goal` 开始时会自动打开目标看板。它显示任务卡片（PLAN.md `[ ]`/`[>]`/`[x]`/`[!]`）和循环行（轮次 · 检查 x/y · 阶梯步骤）。需要你回答时，看板首屏会显示请求和回答按钮，你选的答案会作为消息发到会话里。卡片上可以直接发送「换个方法重试」「重新判定 DoD」。此时不再提议管制塔。
+如果安装了 [playmaker](https://github.com/fivetaku/playmaker)，`/goal` 开始时会自动打开目标看板。它显示任务卡片（PLAN.md `[ ]`/`[>]`/`[x]`/`[!]`）和循环行（轮次 · 检查 x/y · 阶梯步骤）。需要你回答时，看板首屏会显示请求和回答按钮（playmaker 0.4 及以上），你选的答案会作为消息发到会话里。卡片上可以直接发送「换个方法重试」「重新判定 DoD」。此时不再提议管制塔。
 
 ## 管制塔 (tower)
 

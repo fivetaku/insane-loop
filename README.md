@@ -81,7 +81,7 @@ Chosen once at loop setup (only detected ones are offered), recorded in `LOOP.md
 
 ## Board — playmaker
 
-If [playmaker](https://github.com/fivetaku/playmaker) is installed, the goal board opens on its own when `/goal` starts. It shows task cards (PLAN.md `[ ]`/`[>]`/`[x]`/`[!]`) plus a loop line (round · checks x/y · ladder step). When the loop needs you, the board's first screen shows the request with answer buttons, and your pick arrives in the session as a message. Cards can send 'retry with a new approach' and 'recheck DoD'. The tower is not offered in that case.
+If [playmaker](https://github.com/fivetaku/playmaker) is installed, the goal board opens on its own when `/goal` starts. It shows task cards (PLAN.md `[ ]`/`[>]`/`[x]`/`[!]`) plus a loop line (round · checks x/y · ladder step). When the loop needs you, the board's first screen shows the request with answer buttons (playmaker 0.4+), and your pick arrives in the session as a message. Cards can send 'retry with a new approach' and 'recheck DoD'. The tower is not offered in that case.
 
 ## Tower
 

@@ -79,7 +79,7 @@ Se eligen una vez al preparar el bucle (solo se ofrecen los detectados) y quedan
 
 ## Tablero — playmaker
 
-Si [playmaker](https://github.com/fivetaku/playmaker) está instalado, el tablero del objetivo se abre solo al empezar `/goal`. Muestra tarjetas de tareas (PLAN.md `[ ]`/`[>]`/`[x]`/`[!]`) y una línea del bucle (ronda · comprobaciones x/y · paso de la escalera). Cuando el bucle te necesita, la primera pantalla del tablero muestra la petición con botones de respuesta, y la respuesta elegida llega a la sesión como mensaje. Desde las tarjetas puedes enviar 'reintentar con otro enfoque' y 'volver a evaluar el DoD'. En ese caso no se ofrece la torre de control.
+Si [playmaker](https://github.com/fivetaku/playmaker) está instalado, el tablero del objetivo se abre solo al empezar `/goal`. Muestra tarjetas de tareas (PLAN.md `[ ]`/`[>]`/`[x]`/`[!]`) y una línea del bucle (ronda · comprobaciones x/y · paso de la escalera). Cuando el bucle te necesita, la primera pantalla del tablero muestra la petición con botones de respuesta (playmaker 0.4+), y la respuesta elegida llega a la sesión como mensaje. Desde las tarjetas puedes enviar 'reintentar con otro enfoque' y 'volver a evaluar el DoD'. En ese caso no se ofrece la torre de control.
 
 ## Torre de control (tower)
 
