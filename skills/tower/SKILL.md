@@ -35,7 +35,7 @@ node "${CLAUDE_PLUGIN_ROOT}/skills/insane-loop/scripts/tower.mjs" --root {ROOT} 
 
 ### Step 4: 안내 한 줄
 
-- gate_pending 주황 배너가 뜨면 루프가 사용자 입력을 기다리는 것 — 터미널에서 재개하라고 안내.
+- gate_pending 주황 배너가 뜨면 루프가 부탁의 답을 기다리는 것 — 배너에는 부탁 번호와 질문 한 줄이 보인다. 자세한 내용은 그 프로젝트 PROGRESS.md의 `## 부탁`에 있고, 대화에서 답하거나 `/insane-loop`로 재개하라고 안내.
 - 데모가 필요하면: `node "${CLAUDE_PLUGIN_ROOT}/skills/insane-loop/scripts/simulate-loop.mjs" --dir {ROOT}/tower-demo` (샌드박스에만 쓴다).
 
 ## 경계

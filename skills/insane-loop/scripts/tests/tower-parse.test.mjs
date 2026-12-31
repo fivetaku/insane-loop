@@ -50,6 +50,16 @@ test("#given a LOOP.md journal #when parsed #then header fields and round blocks
 	assert.equal(journal.rounds[0].failedItems, "SSE, 배너");
 });
 
+test("#given a gate verdict with a request number #when parsed #then the number and one-line question are kept", async () => {
+	// given
+	const { parseLoopJournal } = await import(scriptUrl);
+	const text = "- status: gate_pending\n\n## 회차 3 — d\n- 검증: 통과 5/7 / 실패 항목: x\n- 사다리 단계: 3\n- 판정: gate_pending: Q1 어떤 경우를 실패로 볼까요?\n";
+	// when
+	const [round] = parseLoopJournal(text).rounds;
+	// then
+	assert.equal(round.gateQuestion, "Q1 어떤 경우를 실패로 볼까요?");
+});
+
 test("#given fenced fake rounds #when parsed #then fence content is ignored", async () => {
 	// given
 	const { parseLoopJournal } = await import(scriptUrl);

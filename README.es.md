@@ -62,7 +62,7 @@ idea ──▶ /show-me-the-prd ──▶ /goaljaby (+ loop-aware RECOVERY) ─�
 |---|---|---|
 | 1 Reintentar | un fallo aislado | corregir con el mismo enfoque y volver a verificar |
 | 2 Cambiar de enfoque | el mismo ítem falla 2 ciclos | traer al revisor profundo / autorrevisión adversarial — otro ángulo |
-| 3 Replanificar | 3 fallos consecutivos o hueco estructural | `gate_pending`: se detiene el objetivo y la tarea atascada se marca `[!]`; al volver, una pregunta de dirección y se continúa |
+| 3 Replanificar | 3 fallos consecutivos o hueco estructural | `gate_pending`: se detiene el objetivo, se deja una petición en lenguaje sencillo en `## Requests` de PROGRESS.md (motivo, respuestas posibles y qué pasa con cada una) y la tarea atascada se marca `[!]`; al responder, el bucle continúa |
 
 Solo orquestación: los subplugins y revisores se invocan **tal cual** — sin adaptadores, sin contratos de salida forzados, sin saltarse puertas (la puerta de aprobación humana de goaljaby se mantiene).
 
@@ -79,7 +79,7 @@ Se eligen una vez al preparar el bucle (solo se ofrecen los detectados) y quedan
 
 ## Tablero — playmaker
 
-Si [playmaker](https://github.com/fivetaku/playmaker) está instalado, el tablero del objetivo se abre solo al empezar `/goal`. Muestra tarjetas de tareas (PLAN.md `[ ]`/`[>]`/`[x]`/`[!]`) y una línea del bucle (ronda · comprobaciones x/y · paso de la escalera · ⏸ esperando tu decisión), y desde las tarjetas puedes enviar 'responder al gate', 'reintentar con otro enfoque' y 'volver a evaluar el DoD'. En ese caso no se ofrece la torre de control.
+Si [playmaker](https://github.com/fivetaku/playmaker) está instalado, el tablero del objetivo se abre solo al empezar `/goal`. Muestra tarjetas de tareas (PLAN.md `[ ]`/`[>]`/`[x]`/`[!]`) y una línea del bucle (ronda · comprobaciones x/y · paso de la escalera). Cuando el bucle te necesita, la primera pantalla del tablero muestra la petición con botones de respuesta, y la respuesta elegida llega a la sesión como mensaje. Desde las tarjetas puedes enviar 'reintentar con otro enfoque' y 'volver a evaluar el DoD'. En ese caso no se ofrece la torre de control.
 
 ## Torre de control (tower)
 

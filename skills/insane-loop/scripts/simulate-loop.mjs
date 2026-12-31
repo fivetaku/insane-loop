@@ -49,12 +49,37 @@ function loopMd({ status, blocking, rounds }) {
 	return head.join("\n") + rounds.join("\n") + "\n";
 }
 
-function round(n, date, verify, ladder, verdict, extras = "") {
+function progressMd({ solved }) {
+	const blocked = "BLOCKED: Q1 오류 신호의 범위가 정해지지 않았습니다";
+	return [
+		"# PROGRESS",
+		"",
+		"## 부탁",
+		"",
+		"답이 버튼으로 오든 대화로 오든 다른 일보다 먼저 정리한다. `확인` 줄로 정말 풀렸는지 보고, 풀렸으면 `[!]`를 `[x]`로 바꾸고 `- 결과: <날짜> <받은 답>`을 더한다(줄은 지우지 않는다). 풀린 `BLOCKED:` 줄은 모두 `~~`로 긋고 작업 마커를 `[>]`로 되돌려 이어서 한다. 안 풀렸으면 `[!]`로 두고 무엇이 아직인지 `이유`에 더한다.",
+		"",
+		`- [${solved ? "x" : "!"}] Q1 · M1-T1 · 2026-07-18`,
+		"  - 부탁: 어떤 경우를 실패로 볼지 정해 주세요.",
+		"  - 이유: 기준이 없으면 완성됐는지 판단할 수 없습니다. 답하면 남은 확인을 이어 갑니다.",
+		"  - 답: 오류가 난 것만 (경고는 통과로 봅니다) | 경고까지 (고칠 것이 늘어납니다)",
+		'  - 주의: "없음"',
+		"  - 확인: PRD/01_PRD.md의 가정 원장 4번",
+		"  - 원문: FAIL 신호 규약(가정 4) 미확정",
+		...(solved ? ["  - 결과: 2026-07-18 오류가 난 것만"] : []),
+		"",
+		"## 리스크 / 블로커",
+		"",
+		solved ? `~~${blocked}~~` : blocked,
+		"",
+	].join("\n");
+}
+
+function round(n, date, verify, ladder, verdict, extras = "", task = "데모 개선 작업") {
 	return [
 		`## 회차 ${n} — ${date}`,
 		`- 검증: 통과 ${verify} / 실패 항목: ${extras || "없음"}`,
 		`- 사다리 단계: ${ladder} / 리뷰어: ${ladder >= 2 ? "codex" : "self"}`,
-		"- 적용 태스크: 데모 개선 작업",
+		`- 적용 태스크: ${task}`,
 		`- 판정: ${verdict}`,
 		"",
 	].join("\n");
@@ -96,13 +121,15 @@ async function main() {
 	await sleep(stepMs);
 
 	console.log("5/8 회차 3 - 구조적 갭, gate_pending (공정 C 게이트)");
-	rounds.push(round(3, "2026-07-18", "5/7", 3, "gate_pending: FAIL 신호 규약(가정 4)을 어느 범위로 확정할까요?"));
+	rounds.push(round(3, "2026-07-18", "5/7", 3, "gate_pending: Q1 어떤 경우를 실패로 볼까요?"));
+	await writeFile(join(dir, "PROGRESS.md"), progressMd({ solved: false }));
 	await writeFile(join(dir, "LOOP.md"), loopMd({ status: "gate_pending", blocking: [4], rounds }));
 	await writeFile(join(dir, "VALIDATION.md"), validationMd(5));
 	await sleep(stepMs * 2.5);
 
 	console.log("6/8 사용자 재진입 - 회차 4 재개");
-	rounds.push(round(4, "2026-07-18", "7/7", 1, "계속", "없음"));
+	rounds.push(round(4, "2026-07-18", "7/7", 1, "계속", "없음", "Q1 답: 오류가 난 것만"));
+	await writeFile(join(dir, "PROGRESS.md"), progressMd({ solved: true }));
 	await writeFile(join(dir, "LOOP.md"), loopMd({ status: "active", blocking: [], rounds }));
 	await writeFile(join(dir, "VALIDATION.md"), validationMd(7));
 	await sleep(stepMs);

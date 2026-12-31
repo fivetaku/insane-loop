@@ -64,7 +64,7 @@ idea ──▶ /show-me-the-prd ──▶ /goaljaby (+ loop-aware RECOVERY) ─�
 |---|---|---|
 | 1 Retry | single failure | fix with the same approach, re-verify |
 | 2 Change approach | same item fails 2 cycles | bring in the deep reviewer / adversarial self-review — different angle |
-| 3 Re-plan | 3 consecutive failures or structural gap | `gate_pending`: stop the goal and mark the stuck task `[!]`; on re-entry, one direction question, then continue |
+| 3 Re-plan | 3 consecutive failures or structural gap | `gate_pending`: stop the goal, leave a plain-language request under `## Requests` in PROGRESS.md (why, choices, what each leads to) and mark the stuck task `[!]`; answer it and the loop continues |
 
 Orchestration only: sub-plugins and reviewers are invoked **as-is** — no adapters, no forced output contracts, no gate bypassing (goaljaby's human-approval gate stays).
 
@@ -81,7 +81,7 @@ Chosen once at loop setup (only detected ones are offered), recorded in `LOOP.md
 
 ## Board — playmaker
 
-If [playmaker](https://github.com/fivetaku/playmaker) is installed, the goal board opens on its own when `/goal` starts. It shows task cards (PLAN.md `[ ]`/`[>]`/`[x]`/`[!]`) plus a loop line (round · checks x/y · ladder step · ⏸ waiting for your call), and cards can send 'answer the gate', 'retry with a new approach' and 'recheck DoD'. The tower is not offered in that case.
+If [playmaker](https://github.com/fivetaku/playmaker) is installed, the goal board opens on its own when `/goal` starts. It shows task cards (PLAN.md `[ ]`/`[>]`/`[x]`/`[!]`) plus a loop line (round · checks x/y · ladder step). When the loop needs you, the board's first screen shows the request with answer buttons, and your pick arrives in the session as a message. Cards can send 'retry with a new approach' and 'recheck DoD'. The tower is not offered in that case.
 
 ## Tower
 

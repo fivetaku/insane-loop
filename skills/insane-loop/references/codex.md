@@ -22,11 +22,11 @@ Codex에는 `Skill` 도구와 슬래시 호출이 없다. "`/show-me-the-prd`·`
 
 ## 골 시작 (스테이지 B-4)
 
-Codex에는 `/goal` 슬래시 명령과 "마지막 줄 `/goal`" 훅 자동 실행이 없다. goaljaby 스킬이 사용자 승인 뒤 `create_goal` 도구로 골을 시작한다(상태 확인·갱신은 `get_goal`·`update_goal`). 따라서 `/goal` 줄을 마지막 줄에 두라는 규칙과 "붙여넣으라고 안내" 문구는 적용하지 않는다. 승인 전에는 골을 만들지 않고, LOOP.md status `active`는 `create_goal` 호출 직전에 쓴다. 골 시작 후 질문 0, `gate_pending` 파킹 규칙은 동일하다.
+Codex에는 `/goal` 슬래시 명령과 "마지막 줄 `/goal`" 훅 자동 실행이 없다. goaljaby 스킬이 사용자 승인 뒤 `create_goal` 도구로 골을 시작한다(상태 확인·갱신은 `get_goal`·`update_goal`). 따라서 `/goal` 줄을 마지막 줄에 두라는 규칙과 "붙여넣으라고 안내" 문구는 적용하지 않는다. 도구가 없으면(터미널 화면으로 연 Codex) goaljaby의 안내대로 사용자가 `/goal`로 지속 모드를 켜고 본문을 보낸다. 승인 전에는 골을 만들지 않고, LOOP.md status `active`는 `create_goal` 호출 직전에 쓴다. 골 시작 후 질문 0, `gate_pending` 파킹 규칙은 동일하다.
 
 ## 보드
 
-Codex에는 mod가 없어 playmaker 패널이 자동으로 열리지 않는다. 보드가 필요하면 playmaker의 웹 보드 또는 tower(`skills/tower/SKILL.md`)를 브라우저로 연다. 사용자가 원할 때만 열고, 거절하면 다시 묻지 않는다. 카드 행동 지시문은 오지 않으므로 gate 답은 채팅으로 받아 같은 재진입 규칙으로 처리한다.
+Codex에는 mod가 없어 playmaker 패널이 자동으로 열리지 않는다. 보드가 필요하면 playmaker의 웹 보드 또는 tower(`skills/tower/SKILL.md`)를 브라우저로 연다. 사용자가 원할 때만 열고, 거절하면 다시 묻지 않는다. playmaker 웹 보드에서 누른 부탁의 답과 카드 행동('접근 바꿔서 다시'·'DoD 다시 판정')은 이 스레드에 메시지로 들어온다. 보드를 안 열었으면 부탁의 답은 채팅으로 받는다. 부탁의 답은 어느 쪽이든 `recovery-ladder.md`의 "답을 받았을 때"대로 처리한다(골은 `create_goal`로 다시 시작하고, 그 도구가 없으면 바로 이어서 한다).
 
 ## 그 밖의 차이
 
